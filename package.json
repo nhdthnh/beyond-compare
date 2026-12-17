@@ -35,7 +35,20 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "vi_VN",
+        "en_US"
+      ],
+      "language": "1066",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SoiDiff",
+      "uninstallDisplayName": "SoiDiff ${version}",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "SoiDiff-Setup-${version}.exe"
     },
     "portable": {
       "artifactName": "SoiDiff-portable-${version}.exe"
@@ -60,5 +73,6 @@
     "electron": "^45.8.1",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2"
-  }
+  },
+  "author": "nhdthnh"
 }
