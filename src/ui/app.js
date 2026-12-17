@@ -1,4 +1,5 @@
 import { h, btn, icon, pathBox, core, fail, modal, store, base, ext, when, toast, closePop } from './lib.js';
+import { setupUpdates } from './update.js';
 import { textView } from './views/text.js';
 import { mergeView } from './views/merge.js';
 import { folderView, ARCHIVES } from './views/folder.js';
@@ -18,6 +19,7 @@ const DOCS = ['docx', 'docm', 'dotx', 'doc', 'rtf', 'odt', 'odp', 'pptx', 'pptm'
 
 const tabs = [], bar = h('div.tabs', { role: 'tablist' }), main = h('main');
 let active = null;
+const versionLine = setupUpdates(() => tabs.some(t => t.view.dirty()));
 
 function addTab(type, params) {
   const t = { type, title: NAMES[type] || 'Bắt đầu' };
@@ -99,7 +101,7 @@ function homeView() {
   const el = h('div.view.home', h('div.homein', h('h1', 'So hai thứ bất kỳ'),
     h('section.starter', h('div.slots', h('div.slot.sl', boxes.l), h('div.slot.sr', boxes.r)), h('div.startrow', btn('', 'So sánh', go, { cls: 'primary' }), h('span', 'Tự nhận ra thư mục, mã nguồn, Word, Excel, PowerPoint, PDF, ảnh và file nhị phân.'), btn('', 'So văn bản từ clipboard', clip))),
     h('div.homecols', h('section', h('h2', 'Hoặc chọn kiểu so'), h('div.kinds', KINDS.map(([k, a, b]) => h('button.kindbtn', { type: 'button', onclick: () => replace(k, { left: P.l, right: P.r }) }, h('b', a), h('span', b))))),
-      h('section', h('div.rechead', h('h2', 'Gần đây'), clear), recent))));
+      h('section', h('div.rechead', h('h2', 'Gần đây'), clear), recent)), versionLine()));
   el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.target.blur(); go(); } });
   drawRecent();
   return { el, dirty: () => false, shown: drawRecent, destroy() {} };

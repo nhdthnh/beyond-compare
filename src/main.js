@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, Menu, clipboard } from 'electron';
 import { Worker } from 'node:worker_threads';
 import path from 'node:path';
+import { setupUpdater } from './updater.js';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -93,6 +94,7 @@ else {
       if (!file.startsWith(ui + path.sep)) return new Response('', { status: 403 });
       return net.fetch(pathToFileURL(file).toString());
     });
+    setupUpdater();
     createWindow(cliPaths(process.argv, process.cwd()));
   });
   let cleaned = false;

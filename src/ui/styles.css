@@ -103,6 +103,7 @@ select, input:not([type=checkbox], [type=range]) { background: var(--edit); bord
 .startrow { display: flex; align-items: center; gap: 14px; padding: 12px 0 0; color: var(--dim); } .startrow span { flex: 1; } .startrow .btn.primary, .startrow .btn.primary span { color: var(--on-accent); } .startrow .btn span { flex: none; }
 .homecols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; margin-top: 34px; } .kinds { display: grid; } .kindbtn { display: flex; justify-content: space-between; gap: 12px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 9px 6px; cursor: pointer; } .kindbtn span { color: var(--dim); } .kindbtn:hover, .rec:hover { background: var(--hover); } .kindbtn b { font-weight: 600; }
 .rechead { display: flex; justify-content: space-between; align-items: baseline; } .recent p { color: var(--dim); } .rec { display: grid; grid-template-columns: 92px 1fr auto; gap: 0 10px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 7px 6px; cursor: pointer; } .kind, .rp, .rec time { color: var(--dim); } .rn, .rp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rp { grid-column: 2 / 4; font-size: 12px; }
+.version { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 34px; color: var(--dim); min-height: 28px; } .version .check { margin-left: auto; }
 @media (max-width: 900px) { .homecols { grid-template-columns: 1fr; } }
 
 /* overlays */

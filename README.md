@@ -20,6 +20,19 @@
 
 Chạy `SoiDiff-Setup-1.0.0.exe`, chọn cài cho riêng mình hoặc cho mọi người dùng, rồi chọn thư mục. Bộ cài tạo shortcut ở Desktop và Start Menu. Gỡ trong Settings > Apps. Bộ cài chưa có chữ ký số nên Windows SmartScreen có thể cảnh báo.
 
+## Cập nhật
+
+Khi mở, SoiDiff hỏi GitHub Releases của repo này xem có bản mới không. Ứng dụng chỉ tải và cài khi bạn đồng ý; có thể tắt ở cuối trang Bắt đầu. Bản portable chỉ báo và mở trang tải.
+
+Phát hành bản mới (GitHub Actions tự test, đóng gói và đăng lên Releases):
+
+```
+npm version patch
+git push --follow-tags
+```
+
+Repo phải để công khai thì ứng dụng mới tải được bản cập nhật.
+
 ## Chạy từ mã nguồn
 
 ```
