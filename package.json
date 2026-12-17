@@ -1,0 +1,64 @@
+{
+  "name": "soidiff",
+  "productName": "SoiDiff",
+  "version": "1.0.0",
+  "description": "So sanh va gop file, thu muc, Word, Excel, PowerPoint, PDF, anh va nhi phan",
+  "type": "module",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "vn.soidiff.app",
+    "asar": false,
+    "files": [
+      "src/main.js",
+      "src/preload.cjs",
+      "src/worker.js",
+      "src/core/**",
+      "dist/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "dist/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "SoiDiff-portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.3",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^6.5.438",
+    "saxes": "^6.0.0",
+    "word-extractor": "^1.0.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  }
+}
