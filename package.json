@@ -1,7 +1,7 @@
 {
   "name": "soidiff",
   "productName": "SoiDiff",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "So sanh va gop file, thu muc, Word, Excel, PowerPoint, PDF, anh va nhi phan",
   "type": "module",
   "main": "src/main.js",
@@ -49,7 +49,8 @@
       "uninstallDisplayName": "SoiDiff ${version}",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
-      "artifactName": "SoiDiff-Setup-${version}.exe"
+      "artifactName": "SoiDiff-Setup-${version}.exe",
+      "include": "scripts/installer.nsh"
     },
     "portable": {
       "artifactName": "SoiDiff-portable-${version}.exe"

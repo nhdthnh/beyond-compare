@@ -18,7 +18,7 @@
 
 ## Cài đặt
 
-Chạy `SoiDiff-Setup-1.0.0.exe`, chọn cài cho riêng mình hoặc cho mọi người dùng, rồi chọn thư mục. Bộ cài tạo shortcut ở Desktop và Start Menu. Gỡ trong Settings > Apps. Bộ cài chưa có chữ ký số nên Windows SmartScreen có thể cảnh báo.
+Chạy `SoiDiff-Setup-<phiên bản>.exe`, chọn cài cho riêng mình hoặc cho mọi người dùng, rồi chọn thư mục. Bộ cài tạo shortcut ở Desktop và Start Menu. Gỡ trong Settings > Apps. Bộ cài chưa có chữ ký số nên Windows SmartScreen có thể cảnh báo.
 
 ## Cập nhật
 
